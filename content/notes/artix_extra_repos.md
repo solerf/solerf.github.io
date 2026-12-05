@@ -2,7 +2,7 @@
 title = 'Artix extra repos'
 date = '2026-05-26T00:30:15+02:00'
 draft = false
-tags = []
+tags = ['artix']
 +++
 
 1. Add respective keys (check them before at web page to ensure they haven't changed)

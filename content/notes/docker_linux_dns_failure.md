@@ -7,6 +7,8 @@ tags = ['docker', 'linux']
 
 For problems when build image not getting internet connection:
 
+## Docker Daemon DNS
+
 - Example error with `go-alpine` docker build
 
 ```shell
@@ -26,6 +28,27 @@ at one of those two:
 - `/etc/docker/daemon.json`
 
 > Do not forget to restart the service
+
+## Connman Blacklist
+
+Another problem is `connman` denying internet to `docker`, so `docker` needs to be ignore at `connman` (/etc/connman/main.conf).
+
+The _1st_ is the original line, the _2nd_ is what needs to be added:
+
+```bash
+# make sure the general header exists, otherwise add it
+[General]
+
+...
+
+#NetworkInterfaceBlacklist = vmnet,vboxnet,virbr,ifb,ve-,vb-,ham,veth
+NetworkInterfaceBlacklist = vmnet,vboxnet,virbr,ifb,docker,veth,br-
+```
+
+Once done, restart both services:
+```bash
+sudo sv restart connmand; sudo sv restart docker
+```
 
 Sources:
 
